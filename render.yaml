@@ -1,0 +1,18 @@
+services:
+  - type: web
+    name: vila-do-cerrado-online
+    runtime: node
+    plan: free
+    region: oregon
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /
+    envVars:
+      - key: NODE_VERSION
+        value: "20"
+      - key: TRUST_PROXY
+        value: "1"
+      - key: MAX_PER_IP
+        value: "6"
+      - key: MAX_PLAYERS
+        value: "16"
